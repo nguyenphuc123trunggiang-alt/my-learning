@@ -1,0 +1,303 @@
+{% extends 'courses/base.html' %} {% load static %} {% block title %}TueStudy -
+Danh Mục Khóa Học & Luyện Tập{% endblock %} {% block content %}
+<div
+  class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3"
+>
+  <div>
+    <h2 class="fw-bold mb-1">
+      <i class="bi bi-journal-code text-primary me-2"></i>Danh Mục Khóa Học & Bộ
+      30 Câu Hỏi Ôn Tập
+    </h2>
+    <p class="text-secondary mb-0">
+      Mỗi môn học có hình ảnh minh họa thực tế, nút luyện code nhanh và bộ 30
+      câu hỏi trắc nghiệm riêng biệt.
+    </p>
+  </div>
+
+  <form
+    class="d-flex gap-2"
+    method="GET"
+    action="{% url 'courses:course_list' %}"
+    style="max-width: 380px; width: 100%"
+  >
+    <div class="input-group">
+      <span
+        class="input-group-text bg-transparent border-secondary text-secondary"
+        ><i class="bi bi-search"></i
+      ></span>
+      <input
+        type="text"
+        id="courseSearchInput"
+        name="q"
+        class="form-control bg-transparent text-main border-secondary"
+        placeholder="Tìm HTML, Python, OOP, DSA..."
+        value="{{ request.GET.q }}"
+      />
+    </div>
+  </form>
+</div>
+
+<!-- LƯỚI KHÓA HỌC VỚI ẢNH CỤC BỘ TỪ THƯ MỤC STATIC -->
+<div class="row g-4" id="courseGrid">
+  <!-- Môn 1: HTML, CSS & JS -->
+  <div class="col-md-4 course-item" data-name="html css javascript">
+    <div
+      class="rounded-4 border border-secondary bg-card h-100 d-flex flex-column justify-content-between shadow-sm overflow-hidden"
+    >
+      <div>
+        <div class="position-relative" style="height: 160px; overflow: hidden">
+          <img
+            src="{% static 'images/html_css.jpg' %}"
+            alt="HTML CSS"
+            class="w-100 h-100 object-fit-cover"
+          />
+          <span class="position-absolute top-0 end-0 m-3 badge bg-danger"
+            >30 Câu hỏi ôn tập</span
+          >
+        </div>
+        <div class="p-3">
+          <h5 class="fw-bold mb-1 text-main">HTML, CSS & JavaScript</h5>
+          <p class="text-secondary small mb-2">
+            Nền tảng xây dựng giao diện web chuẩn responsive cho sinh viên.
+          </p>
+        </div>
+      </div>
+      <div class="p-3 pt-0">
+        <div class="d-flex gap-2 pt-2 border-top border-secondary">
+          <a
+            href="{% url 'courses:quiz' %}"
+            class="btn btn-sm btn-outline-danger w-50 fw-bold"
+            ><i class="bi bi-code-slash me-1"></i> Luyện code</a
+          >
+          <a
+            href="{% url 'courses:quiz' %}"
+            class="btn btn-sm btn-danger w-50 fw-bold"
+            ><i class="bi bi-patch-check me-1"></i> 30 Câu hỏi</a
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Môn 2: Python Cơ Bản -->
+  <div class="col-md-4 course-item" data-name="python">
+    <div
+      class="rounded-4 border border-secondary bg-card h-100 d-flex flex-column justify-content-between shadow-sm overflow-hidden"
+    >
+      <div>
+        <div class="position-relative" style="height: 160px; overflow: hidden">
+          <img
+            src="{% static 'images/python.jpg' %}"
+            alt="Python"
+            class="w-100 h-100 object-fit-cover"
+          />
+          <span class="position-absolute top-0 end-0 m-3 badge bg-success"
+            >30 Câu hỏi ôn tập</span
+          >
+        </div>
+        <div class="p-3">
+          <h5 class="fw-bold mb-1 text-main">Python Cơ Bản & Django</h5>
+          <p class="text-secondary small mb-2">
+            Ngôn ngữ lập trình cú pháp đơn giản, viết web backend mạnh mẽ.
+          </p>
+        </div>
+      </div>
+      <div class="p-3 pt-0">
+        <div class="d-flex gap-2 pt-2 border-top border-secondary">
+          <a
+            href="{% url 'courses:quiz' %}"
+            class="btn btn-sm btn-outline-success w-50 fw-bold"
+            ><i class="bi bi-code-slash me-1"></i> Luyện code</a
+          >
+          <a
+            href="{% url 'courses:quiz' %}"
+            class="btn btn-sm btn-success w-50 fw-bold"
+            ><i class="bi bi-patch-check me-1"></i> 30 Câu hỏi</a
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Môn 3: ReactJS & TypeScript -->
+  <div class="col-md-4 course-item" data-name="react typescript">
+    <div
+      class="rounded-4 border border-secondary bg-card h-100 d-flex flex-column justify-content-between shadow-sm overflow-hidden"
+    >
+      <div>
+        <div class="position-relative" style="height: 160px; overflow: hidden">
+          <img
+            src="{% static 'images/react_ts.jpg' %}"
+            alt="React TS"
+            class="w-100 h-100 object-fit-cover"
+          />
+          <span
+            class="position-absolute top-0 end-0 m-3 badge bg-info text-dark"
+            >30 Câu hỏi ôn tập</span
+          >
+        </div>
+        <div class="p-3">
+          <h5 class="fw-bold mb-1 text-main">ReactJS & TypeScript</h5>
+          <p class="text-secondary small mb-2">
+            Xây dựng ứng dụng web đơn trang hiện đại với TypeScript an toàn.
+          </p>
+        </div>
+      </div>
+      <div class="p-3 pt-0">
+        <div class="d-flex gap-2 pt-2 border-top border-secondary">
+          <a
+            href="{% url 'courses:quiz' %}"
+            class="btn btn-sm btn-outline-info w-50 fw-bold"
+            ><i class="bi bi-code-slash me-1"></i> Luyện code</a
+          >
+          <a
+            href="{% url 'courses:quiz' %}"
+            class="btn btn-sm btn-info text-dark w-50 fw-bold"
+            ><i class="bi bi-patch-check me-1"></i> 30 Câu hỏi</a
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Môn 4: OOP Java -->
+  <div class="col-md-4 course-item" data-name="oop java">
+    <div
+      class="rounded-4 border border-secondary bg-card h-100 d-flex flex-column justify-content-between shadow-sm overflow-hidden"
+    >
+      <div>
+        <div class="position-relative" style="height: 160px; overflow: hidden">
+          <img
+            src="{% static 'images/oop_java.jpg' %}"
+            alt="OOP Java"
+            class="w-100 h-100 object-fit-cover"
+          />
+          <span class="position-absolute top-0 end-0 m-3 badge bg-primary"
+            >30 Câu hỏi ôn tập</span
+          >
+        </div>
+        <div class="p-3">
+          <h5 class="fw-bold mb-1 text-main">
+            Lập Trình Hướng Đối Tượng (OOP Java)
+          </h5>
+          <p class="text-secondary small mb-2">
+            Nắm vững 4 tính chất OOP cốt lõi qua các bài tập Java thực tế.
+          </p>
+        </div>
+      </div>
+      <div class="p-3 pt-0">
+        <div class="d-flex gap-2 pt-2 border-top border-secondary">
+          <a
+            href="{% url 'courses:quiz' %}"
+            class="btn btn-sm btn-outline-primary w-50 fw-bold"
+            ><i class="bi bi-code-slash me-1"></i> Luyện code</a
+          >
+          <a
+            href="{% url 'courses:quiz' %}"
+            class="btn btn-sm btn-primary w-50 fw-bold"
+            ><i class="bi bi-patch-check me-1"></i> 30 Câu hỏi</a
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Môn 5: Cấu trúc dữ liệu & DSA -->
+  <div class="col-md-4 course-item" data-name="dsa c++">
+    <div
+      class="rounded-4 border border-secondary bg-card h-100 d-flex flex-column justify-content-between shadow-sm overflow-hidden"
+    >
+      <div>
+        <div class="position-relative" style="height: 160px; overflow: hidden">
+          <img
+            src="{% static 'images/dsa.jpg' %}"
+            alt="DSA C++"
+            class="w-100 h-100 object-fit-cover"
+          />
+          <span class="position-absolute top-0 end-0 m-3 badge bg-success"
+            >30 Câu hỏi ôn tập</span
+          >
+        </div>
+        <div class="p-3">
+          <h5 class="fw-bold mb-1 text-main">Cấu Trúc Dữ Liệu & DSA</h5>
+          <p class="text-secondary small mb-2">
+            Danh sách liên kết, Stack, Queue và các thuật toán tìm kiếm.
+          </p>
+        </div>
+      </div>
+      <div class="p-3 pt-0">
+        <div class="d-flex gap-2 pt-2 border-top border-secondary">
+          <a
+            href="{% url 'courses:quiz' %}"
+            class="btn btn-sm btn-outline-success w-50 fw-bold"
+            ><i class="bi bi-code-slash me-1"></i> Luyện code</a
+          >
+          <a
+            href="{% url 'courses:quiz' %}"
+            class="btn btn-sm btn-success w-50 fw-bold"
+            ><i class="bi bi-patch-check me-1"></i> 30 Câu hỏi</a
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Môn 6: Toán rời rạc & Thống kê -->
+  <div class="col-md-4 course-item" data-name="toan roi rac thong ke">
+    <div
+      class="rounded-4 border border-secondary bg-card h-100 d-flex flex-column justify-content-between shadow-sm overflow-hidden"
+    >
+      <div>
+        <div class="position-relative" style="height: 160px; overflow: hidden">
+          <img
+            src="{% static 'images/math.jpg' %}"
+            alt="Toán rời rạc"
+            class="w-100 h-100 object-fit-cover"
+          />
+          <span
+            class="position-absolute top-0 end-0 m-3 badge bg-warning text-dark"
+            >30 Câu hỏi ôn tập</span
+          >
+        </div>
+        <div class="p-3">
+          <h5 class="fw-bold mb-1 text-main">Toán Rời Rạc & Thống Kê</h5>
+          <p class="text-secondary small mb-2">
+            Logic mệnh đề, đồ thị và xác suất thống kê ứng dụng.
+          </p>
+        </div>
+      </div>
+      <div class="p-3 pt-0">
+        <div class="d-flex gap-2 pt-2 border-top border-secondary">
+          <a
+            href="{% url 'courses:quiz' %}"
+            class="btn btn-sm btn-outline-warning w-50 fw-bold"
+            ><i class="bi bi-book me-1"></i> Lý thuyết</a
+          >
+          <a
+            href="{% url 'courses:quiz' %}"
+            class="btn btn-sm btn-warning text-dark w-50 fw-bold"
+            ><i class="bi bi-patch-check me-1"></i> 30 Câu hỏi</a
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document
+    .getElementById("courseSearchInput")
+    .addEventListener("keyup", function () {
+      let filterValue = this.value.toLowerCase().trim();
+      let courses = document.querySelectorAll(".course-item");
+      courses.forEach(function (course) {
+        let courseName = course.getAttribute("data-name");
+        if (courseName.includes(filterValue)) {
+          course.style.display = "";
+        } else {
+          course.style.display = "none";
+        }
+      });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends 'courses/base.html' %} {% block title %}Đăng nhập - Hệ thống thi trắc
+nghiệm và đánh giá năng lực{% endblock %} {% block content %}
+<div class="row justify-content-center py-3">
+  <div class="col-md-5">
+    <div class="clean-card p-4 p-md-5">
+      <h4 class="fw-bold mb-1">Đăng nhập hệ thống</h4>
+      <p class="text-muted small mb-4">
+        Chọn vai trò đăng nhập phù hợp với tài khoản của bạn.
+      </p>
+
+      <form method="POST">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label class="form-label fw-semibold small">Vai trò đăng nhập</label>
+          <select name="role" class="form-select rounded-3">
+            <option value="user">
+              Người dùng (Sinh viên làm bài & xem phân tích)
+            </option>
+            <option value="admin">Quản trị viên (Admin / Giảng viên)</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold small">Tên đăng nhập</label>
+          <input
+            type="text"
+            name="username"
+            class="form-control rounded-3"
+            required
+            autofocus
+          />
+        </div>
+        <div class="mb-4">
+          <label class="form-label fw-semibold small">Mật khẩu</label>
+          <input
+            type="password"
+            name="password"
+            class="form-control rounded-3"
+            required
+          />
+        </div>
+        <button
+          type="submit"
+          class="btn btn-primary w-100 py-2.5 rounded-3 fw-bold"
+        >
+          <i class="bi bi-box-arrow-in-right me-1"></i> Đăng nhập
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

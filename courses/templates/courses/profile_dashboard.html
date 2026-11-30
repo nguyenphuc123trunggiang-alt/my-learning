@@ -1,0 +1,133 @@
+{% extends 'courses/base.html' %} {% block title %}TueStudy - Hồ Sơ Cá Nhân &
+Mạng Xã Hội{% endblock %} {% block content %}
+<div class="container-fluid px-0 py-2">
+  <div class="mb-4">
+    <h2 class="fw-bold mb-1">
+      <i class="bi bi-person-badge text-primary me-2"></i>Hồ Sơ Cá Nhân & Liên
+      Kết Mạng Xã Hội
+    </h2>
+    <p class="text-secondary mb-0">
+      Quản lý thông tin tài khoản, tiến độ học tập và các kênh kết nối cá nhân
+      của bạn.
+    </p>
+  </div>
+
+  <!-- THÔNG TIN PROFILE & MẠNG XÃ HỘI -->
+  <div class="row g-4 mb-4">
+    <div class="col-lg-4">
+      <div
+        class="p-4 rounded-4 border border-secondary bg-dark text-center h-100 shadow-sm"
+      >
+        <div
+          class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold fs-1 mx-auto mb-3 shadow"
+          style="width: 80px; height: 80px"
+        >
+          {{ user.username|slice:":1"|upper }}
+        </div>
+        <h4 class="fw-bold text-white mb-1">{{ user.username }}</h4>
+        <p class="text-secondary small mb-3">
+          {% if user.is_staff %}Giảng viên hệ thống{% else %}Sinh viên Công nghệ
+          thông tin{% endif %}
+        </p>
+
+        <div
+          class="d-flex justify-content-center gap-3 fs-4 text-secondary mb-4"
+        >
+          <a
+            href="https://github.com/"
+            target="_blank"
+            class="text-secondary hover-primary"
+            title="GitHub"
+            ><i class="bi bi-github"></i
+          ></a>
+          <a
+            href="https://discord.com/"
+            target="_blank"
+            class="text-secondary hover-primary"
+            title="Discord"
+            ><i class="bi bi-discord"></i
+          ></a>
+          <a
+            href="https://tiktok.com/"
+            target="_blank"
+            class="text-secondary hover-primary"
+            title="TikTok"
+            ><i class="bi bi-tiktok"></i
+          ></a>
+          <a
+            href="https://instagram.com/"
+            target="_blank"
+            class="text-secondary hover-primary"
+            title="Instagram"
+            ><i class="bi bi-instagram"></i
+          ></a>
+          <a
+            href="https://facebook.com/"
+            target="_blank"
+            class="text-secondary hover-primary"
+            title="Facebook"
+            ><i class="bi bi-facebook"></i
+          ></a>
+        </div>
+
+        <div
+          class="text-start border-top border-secondary pt-3 text-secondary small"
+        >
+          <div class="mb-2">
+            <i class="bi bi-envelope me-2 text-primary"></i><b>Email:</b> {{
+            user.email|default:"Chưa cập nhật" }}
+          </div>
+          <div class="mb-2">
+            <i class="bi bi-calendar-check me-2 text-success"></i
+            ><b>Ngày tham gia:</b> {{ user.date_joined|date:"d/m/Y" }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- THỐNG KÊ TIẾN ĐỘ & BIỂU ĐỒ -->
+    <div class="col-lg-8">
+      <div
+        class="p-4 rounded-4 border border-secondary bg-dark h-100 shadow-sm"
+      >
+        <h5 class="fw-bold text-white mb-3">
+          <i class="bi bi-bar-chart-fill text-info me-2"></i>Biểu Đồ Tiến Độ Các
+          Môn Chuyên Ngành
+        </h5>
+        <canvas id="progressChart" style="max-height: 250px"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const ctx = document.getElementById("progressChart").getContext("2d");
+  const progressChart = new Chart(ctx, {
+    type: "bar",
+    data: {
+      labels: [
+        "OOP Java",
+        "DSA",
+        "Kỹ thuật LT",
+        "Tiếng Anh",
+        "Phân tích thiết kế",
+      ],
+      datasets: [
+        {
+          label: "Hoàn thành (%)",
+          data: [90, 75, 85, 80, 70],
+          backgroundColor: "rgba(37, 99, 235, 0.7)",
+          borderColor: "rgba(37, 99, 235, 1)",
+          borderWidth: 1,
+          borderRadius: 8,
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      scales: { y: { beginAtZero: true, max: 100 } },
+    },
+  });
+</script>
+{% endblock %}

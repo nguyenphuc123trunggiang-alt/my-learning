@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      {% block title %}Hệ thống thi trắc nghiệm và đánh giá năng lực -
+      TueStudy{% endblock %}
+    </title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-body: #f5f7fb;
+        --bg-surface: #ffffff;
+        --header-dark: #16181d;
+        --accent-primary: #2563eb;
+        --accent-soft: #eff6ff;
+        --text-dark: #1e293b;
+        --text-muted: #64748b;
+        --border-subtle: #e2e8f0;
+      }
+      body {
+        background-color: var(--bg-body);
+        color: var(--text-dark);
+        font-family: "Be Vietnam Pro", sans-serif;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        margin: 0;
+      }
+      main {
+        flex: 1;
+      }
+      .top-header {
+        background-color: var(--header-dark);
+        color: #ffffff;
+        padding: 11px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .brand-badge {
+        background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        width: 40px;
+        height: 40px;
+        border-radius: 11px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 1.25rem;
+        color: #fff;
+        flex-shrink: 0;
+      }
+      .t-drawer-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #2563eb, #0ea5e9);
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        font-weight: 800;
+        font-size: 1rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: transform 0.15s ease;
+      }
+      .t-drawer-btn:hover {
+        transform: scale(1.05);
+        color: #fff;
+      }
+      .sub-nav {
+        background-color: var(--bg-surface);
+        border-bottom: 1px solid var(--border-subtle);
+        position: sticky;
+        top: 0;
+        z-index: 1020;
+      }
+      .sub-nav .nav-link {
+        color: var(--text-muted);
+        font-weight: 600;
+        font-size: 0.88rem;
+        padding: 13px 15px;
+        border-bottom: 2.5px solid transparent;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .sub-nav .nav-link.active,
+      .sub-nav .nav-link:hover {
+        color: var(--accent-primary);
+        border-bottom-color: var(--accent-primary);
+      }
+      .clean-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.035);
+      }
+      .social-side-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 14px;
+        border-radius: 12px;
+        border: 1px solid var(--border-subtle);
+        background: #f8fafc;
+        color: var(--text-dark);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.18s ease;
+      }
+      .social-side-card:hover {
+        background: var(--accent-soft);
+        border-color: #93c5fd;
+        color: var(--accent-primary);
+        transform: translateX(2px);
+      }
+    </style>
+    {% block extra_css %}{% endblock %}
+  </head>
+  <body>
+    <header class="top-header">
+      <div
+        class="container d-flex flex-wrap align-items-center justify-content-between gap-3"
+      >
+        <a
+          href="{% url 'courses:home' %}"
+          class="d-flex align-items-center gap-3 text-decoration-none text-white"
+        >
+          <div class="brand-badge">T</div>
+          <div>
+            <div class="fw-bold" style="font-size: 1rem">
+              Hệ thống thi trắc nghiệm và đánh giá năng lực
+            </div>
+            <div style="font-size: 0.74rem; color: #fbbf24">
+              TueStudy • Nguyễn Tấn Du (IT25B - ĐH Đông Á)
+            </div>
+          </div>
+        </a>
+
+        <div class="d-flex align-items-center gap-2">
+          {% if user.is_authenticated %} {% if user.is_staff or
+          user.is_superuser %}
+          <span class="badge bg-danger px-3 py-2 rounded-3">
+            <i class="bi bi-shield-lock-fill me-1"></i> Quyền Admin: {{
+            user.username }}
+          </span>
+          <a
+            href="/admin/"
+            class="btn btn-sm btn-outline-warning fw-semibold rounded-3"
+            >Quản trị CSDL</a
+          >
+          {% else %}
+          <span class="badge bg-primary px-3 py-2 rounded-3">
+            <i class="bi bi-person-badge-fill me-1"></i> Người dùng: {{
+            user.username }}
+          </span>
+          {% endif %}
+          <a
+            href="{% url 'courses:logout' %}"
+            class="btn btn-sm btn-outline-light rounded-3 px-3"
+            >Đăng xuất</a
+          >
+          {% else %}
+          <a
+            href="{% url 'courses:login' %}"
+            class="btn btn-sm btn-warning fw-bold rounded-3 px-3 text-dark"
+          >
+            <i class="bi bi-box-arrow-in-right me-1"></i> Đăng nhập
+          </a>
+          {% endif %}
+
+          <!-- NÚT CHỮ T BÊN PHẢI MỞ THANH BÊN MẠNG XÃ HỘI -->
+          <button
+            class="t-drawer-btn"
+            type="button"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#socialSidebarDrawer"
+            aria-controls="socialSidebarDrawer"
+            title="Mở thanh bên Mạng xã hội"
+          >
+            T
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="sub-nav">
+      <div
+        class="container d-flex flex-wrap align-items-center justify-content-between"
+      >
+        <ul class="nav">
+          <li class="nav-item">
+            <a
+              class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}"
+              href="{% url 'courses:home' %}"
+            >
+              <i class="bi bi-house-door-fill"></i> Trang chủ
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link {% if request.resolver_match.url_name == 'course_list' %}active{% endif %}"
+              href="{% url 'courses:course_list' %}"
+            >
+              <i class="bi bi-journal-code"></i> Khóa học
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link {% if request.resolver_match.url_name == 'quiz' %}active{% endif %}"
+              href="{% url 'courses:quiz' %}"
+            >
+              <i class="bi bi-ui-checks-grid"></i> Thi trắc nghiệm
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link {% if request.resolver_match.url_name == 'study_stats' %}active{% endif %}"
+              href="{% url 'courses:study_stats' %}"
+            >
+              <i class="bi bi-bar-chart-line-fill"></i> Phân tích năng lực
+            </a>
+          </li>
+          {% if user.is_authenticated and user.is_staff or user.is_superuser %}
+          <li class="nav-item">
+            <a class="nav-link text-danger" href="/admin/courses/">
+              <i class="bi bi-gear-wide-connected"></i> Quản lý đề & khóa học
+            </a>
+          </li>
+          {% endif %}
+        </ul>
+      </div>
+    </nav>
+
+    <!-- THANH BÊN (OFFCANVAS) MẠNG XÃ HỘI KHI BẤM CHỮ T BÊN PHẢI -->
+    <div
+      class="offcanvas offcanvas-end"
+      tabindex="-1"
+      id="socialSidebarDrawer"
+      aria-labelledby="socialSidebarDrawerLabel"
+    >
+      <div class="offcanvas-header border-bottom bg-dark text-white">
+        <div class="d-flex align-items-center gap-2">
+          <span
+            class="brand-badge"
+            style="width: 32px; height: 32px; font-size: 0.95rem"
+            >T</span
+          >
+          <h6
+            class="offcanvas-title fw-bold mb-0"
+            id="socialSidebarDrawerLabel"
+          >
+            Mạng Xã Hội & Kênh Học Tập
+          </h6>
+        </div>
+        <button
+          type="button"
+          class="btn-close btn-close-white"
+          data-bs-dismiss="offcanvas"
+          aria-label="Đóng"
+        ></button>
+      </div>
+      <div class="offcanvas-body d-flex flex-column justify-content-between">
+        <div>
+          <p class="text-muted small mb-3">
+            Kết nối trực tiếp với kênh chia sẻ mã nguồn, tài liệu ôn tập và
+            video hướng dẫn của hệ thống:
+          </p>
+          <div class="d-flex flex-column gap-2">
+            <a
+              href="https://github.com/nguyentandu008"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-side-card"
+            >
+              <span
+                ><i class="bi bi-github fs-5 me-2 text-dark"></i>GitHub
+                (@nguyentandu008)</span
+              >
+              <i class="bi bi-box-arrow-up-right text-muted"></i>
+            </a>
+            <a
+              href="https://instagram.com/tandu207"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-side-card"
+            >
+              <span
+                ><i class="bi bi-instagram fs-5 me-2 text-danger"></i>Instagram
+                (@tandu207)</span
+              >
+              <i class="bi bi-box-arrow-up-right text-muted"></i>
+            </a>
+            <a
+              href="https://tiktok.com/@dunguuyen"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-side-card"
+            >
+              <span
+                ><i class="bi bi-tiktok fs-5 me-2 text-dark"></i>TikTok (Du
+                Nguyễn)</span
+              >
+              <i class="bi bi-box-arrow-up-right text-muted"></i>
+            </a>
+            <a
+              href="https://www.youtube.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-side-card"
+            >
+              <span
+                ><i class="bi bi-youtube fs-5 me-2 text-danger"></i>YouTube Bài
+                Giảng</span
+              >
+              <i class="bi bi-box-arrow-up-right text-muted"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-3 bg-light border small text-muted mt-4">
+          <div class="fw-bold text-dark mb-1">
+            Hệ thống thi trắc nghiệm và đánh giá năng lực
+          </div>
+          <div>Sinh viên: Nguyễn Tấn Du • Lớp IT25B</div>
+          <div>Khoa CNTT — Trường Đại học Đông Á</div>
+        </div>
+      </div>
+    </div>
+
+    <main class="container py-4">
+      {% if messages %} {% for message in messages %}
+      <div
+        class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show rounded-3"
+        role="alert"
+      >
+        {{ message }}
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="alert"
+        ></button>
+      </div>
+      {% endfor %} {% endif %} {% block content %}{% endblock %}
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    {% block extra_js %}{% endblock %}
+  </body>
+</html>

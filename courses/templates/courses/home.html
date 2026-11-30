@@ -1,0 +1,194 @@
+{% extends 'courses/base.html' %} {% load static %} {% block title %}TueStudy -
+Trang Chủ Tự Học Lập Trình{% endblock %} {% block content %}
+<style>
+  .hero-banner-box {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+  }
+  .roadmap-step-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 25px;
+    transition:
+      transform 0.3s ease,
+      border-color 0.3s ease;
+    height: 100%;
+  }
+  .roadmap-step-card:hover {
+    transform: translateY(-5px);
+    border-color: #2563eb;
+  }
+  .step-number {
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+    color: white;
+    font-weight: bold;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  }
+</style>
+
+<div class="container-fluid px-0 py-2">
+  <!-- BANNER CHÍNH -->
+  <div class="hero-banner-box mb-5">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6">
+        <span
+          class="badge bg-primary bg-opacity-25 text-primary px-3 py-1.5 rounded-pill fw-semibold mb-3"
+        >
+          <i class="bi bi-code-slash me-1"></i> ĐỒ ÁN TỰ HỌC SINH VIÊN CNTT
+        </span>
+        <h1
+          class="fw-bold mb-3"
+          style="font-size: 2.3rem; line-height: 1.2; color: var(--text-main)"
+        >
+          Không Gian Tự Học Lập Trình & Ôn Thi Cùng Nhau
+        </h1>
+        <p class="text-secondary mb-4" style="line-height: 1.6">
+          Chào bạn! Đây là website do mình (<b>Nguyễn Tấn Du</b> -
+          <i>nguyentandu008</i>) phát triển nhằm lưu trữ tài liệu, làm quen với
+          HTML, CSS, JavaScript, Python, Java, DSA và cùng nhau luyện giải bộ 30
+          câu hỏi trắc nghiệm ôn tập cho mỗi môn học.
+        </p>
+        <div class="d-flex gap-3">
+          <a
+            href="{% url 'courses:course_list' %}"
+            class="btn btn-primary rounded-pill px-4 py-2.5 fw-bold shadow"
+          >
+            <i class="bi bi-journal-code me-2"></i>Khám phá khóa học
+          </a>
+          <a
+            href="{% url 'courses:quiz' %}"
+            class="btn btn-outline-primary rounded-pill px-4 py-2.5 fw-bold"
+          >
+            <i class="bi bi-patch-check me-2"></i>Làm bài trắc nghiệm
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-6 text-center">
+        <!-- Gọi ảnh từ thư mục static cục bộ -->
+        <img
+          src="{% static 'images/home_banner.jpg' %}"
+          alt="Minh họa lập trình web"
+          class="img-fluid rounded-4 shadow"
+          style="max-height: 340px; width: 100%; object-fit: cover"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- LỘ TRÌNH CƠ BẢN DÀNH CHO SINH VIÊN -->
+  <div class="mb-5">
+    <div class="text-center mb-4">
+      <span
+        class="badge bg-success bg-opacity-25 text-success px-3 py-1 rounded-pill fw-semibold mb-2"
+        >ĐỊNH HƯỚNG TỪNG BƯỚC</span
+      >
+      <h2 class="fw-bold text-main">Lộ Trình Tự Học Cơ Bản Cho Sinh Viên</h2>
+      <p class="text-secondary">
+        Học tập từ những kiến thức căn bản, nắm vững cú pháp và làm quen với lập
+        trình thực tế.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-3">
+        <div class="roadmap-step-card shadow-sm">
+          <div class="step-number">1</div>
+          <h5 class="fw-bold text-main mb-2">Làm Quen Cú Pháp</h5>
+          <p class="text-secondary small mb-0">
+            Học HTML, CSS và Python cơ bản để hiểu cách trang web hiển thị và
+            viết các câu lệnh đầu tiên.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="roadmap-step-card shadow-sm">
+          <div class="step-number">2</div>
+          <h5 class="fw-bold text-main mb-2">Tư Duy Lập Trình</h5>
+          <p class="text-secondary small mb-0">
+            Tìm hiểu JavaScript, Java OOP và Toán rời rạc để rèn luyện tư duy
+            logic và cấu trúc dữ liệu.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="roadmap-step-card shadow-sm">
+          <div class="step-number">3</div>
+          <h5 class="fw-bold text-main mb-2">Thực Hành & Luyện Code</h5>
+          <p class="text-secondary small mb-0">
+            Tự tay gõ code trực tiếp trên web, thử nghiệm mã nguồn và làm bộ 30
+            câu hỏi trắc nghiệm ôn tập.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="roadmap-step-card shadow-sm">
+          <div class="step-number">4</div>
+          <h5 class="fw-bold text-main mb-2">Hoàn Thành Đồ Án</h5>
+          <p class="text-secondary small mb-0">
+            Tổng hợp kiến thức để làm đồ án website Django, chia sẻ mã nguồn lên
+            GitHub cùng bạn bè.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 Ô THÔNG TIN SINH VIÊN -->
+  <div class="row g-4 mb-5 text-main">
+    <div class="col-md-4">
+      <div
+        class="p-4 rounded-4 border border-secondary bg-card shadow-sm text-center h-100"
+      >
+        <div class="text-primary fs-2 mb-3">
+          <i class="bi bi-heart-fill"></i>
+        </div>
+        <h5 class="fw-bold mb-2">Hỗ trợ học tập miễn phí</h5>
+        <p class="text-secondary small mb-0">
+          Nền tảng chia sẻ tài liệu và bài tập hoàn toàn miễn phí giữa các sinh
+          viên với nhau.
+        </p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div
+        class="p-4 rounded-4 border border-secondary bg-card shadow-sm text-center h-100"
+      >
+        <div class="text-success fs-2 mb-3">
+          <i class="bi bi-clock-fill"></i>
+        </div>
+        <h5 class="fw-bold mb-2">Hoạt động 24/7</h5>
+        <p class="text-secondary small mb-0">
+          Hệ thống mở cửa ngày đêm, bạn có thể vào làm bài trắc nghiệm hay ôn
+          bài bất cứ lúc nào.
+        </p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div
+        class="p-4 rounded-4 border border-secondary bg-card shadow-sm text-center h-100"
+      >
+        <div class="text-warning fs-2 mb-3">
+          <i class="bi bi-people-fill"></i>
+        </div>
+        <h5 class="fw-bold mb-2">Nơi để kết nối với nhau</h5>
+        <p class="text-secondary small mb-0">
+          Kết nối qua GitHub, Discord để cùng thảo luận bài tập lớn và hỗ trợ
+          nhau học giỏi hơn.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

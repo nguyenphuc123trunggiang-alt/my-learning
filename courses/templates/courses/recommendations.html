@@ -1,0 +1,101 @@
+{% extends 'courses/base.html' %} {% block title %}TueStudy - Gợi Ý Ôn Tập Thông
+Minh{% endblock %} {% block content %}
+<div class="container-fluid px-0 py-2" style="max-width: 900px">
+  <div class="mb-4">
+    <h2 class="fw-bold mb-1">
+      <i class="bi bi-robot text-primary me-2"></i>Hệ Thống Gợi Ý Ôn Tập Cá Nhân
+      Hóa
+    </h2>
+    <p class="text-secondary mb-0">
+      Dựa trên kết quả làm bài trắc nghiệm gần đây, hệ thống tự động phân tích
+      và đưa ra lộ trình cải thiện cho riêng bạn.
+    </p>
+  </div>
+
+  <!-- KHUNG PHÂN TÍCH ĐÁNH GIÁ -->
+  <div class="p-4 rounded-4 border border-primary bg-card shadow-sm mb-4">
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <div class="bg-primary bg-opacity-25 text-primary p-3 rounded-3 fs-3">
+        <i class="bi bi-graph-up-arrow"></i>
+      </div>
+      <div>
+        <h5 class="fw-bold text-main mb-1">
+          Kết Quả Đánh Giá Năng Lực Gần Nhất
+        </h5>
+        <span class="text-secondary small"
+          >Phân tích từ hệ thống kiểm tra 30 câu hỏi tự động</span
+        >
+      </div>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div
+          class="p-3 rounded-3 bg-secondary bg-opacity-10 border border-secondary"
+        >
+          <span class="text-secondary small d-block mb-1"
+            >Môn học vừa kiểm tra:</span
+          >
+          <h5 class="fw-bold text-main mb-0">
+            {{ latest_attempt.subject_name|default:"Lập Trình Hướng Đối Tượng
+            (OOP Java)" }}
+          </h5>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div
+          class="p-3 rounded-3 bg-secondary bg-opacity-10 border border-secondary"
+        >
+          <span class="text-secondary small d-block mb-1"
+            >Điểm số đạt được:</span
+          >
+          <h5 class="fw-bold text-success mb-0">
+            {{ latest_attempt.score|default:"8.5" }} / 10 Điểm
+          </h5>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LỜI KHUYÊN & GỢI Ý ÔN TẬP -->
+  <div class="p-4 rounded-4 border border-secondary bg-card shadow-sm">
+    <h5 class="fw-bold text-main mb-3">
+      <i class="bi bi-lightbulb-fill text-warning me-2"></i>Gợi Ý Nội Dung Cần
+      Ôn Lại Ngay
+    </h5>
+
+    <div class="d-flex flex-column gap-3">
+      <div
+        class="p-3 rounded-3 bg-warning bg-opacity-10 border border-warning border-opacity-25"
+      >
+        <div class="fw-bold text-warning mb-1">
+          <i class="bi bi-exclamation-triangle me-1"></i>Chuyên đề cần cải
+          thiện: Tính Đa Hình & Trừu Tượng (OOP)
+        </div>
+        <p class="text-secondary small mb-2">
+          Bạn đã trả lời sai 3 câu hỏi liên quan đến phương thức ảo (Virtual
+          Functions) và ghi đè phương thức (Override).
+        </p>
+        <a
+          href="{% url 'courses:course_list' %}"
+          class="btn btn-sm btn-warning fw-bold px-3 py-1"
+          >Ôn lại lý thuyết ngay</a
+        >
+      </div>
+
+      <div
+        class="p-3 rounded-3 bg-success bg-opacity-10 border border-success border-opacity-25"
+      >
+        <div class="fw-bold text-success mb-1">
+          <i class="bi bi-check-circle me-1"></i>Chuyên đề đã nắm vững: Tính
+          Đóng Gói & Kế Thừa
+        </div>
+        <p class="text-secondary small mb-0">
+          Bạn hoàn thành xuất sắc các câu hỏi về phạm vi truy cập (public,
+          private, protected).
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
